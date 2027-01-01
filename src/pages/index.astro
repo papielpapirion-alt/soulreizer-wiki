@@ -1,0 +1,62 @@
+---
+const wiki = true;
+const title = wiki ? 'SoulReizer カードWiki' : 'SoulReizer 公式サイト';
+const sparks = Array.from({ length: 60 }, (_, i) => ({ x: (i*127+27)%380+10, y: (i*i*23+55)%370+15, r: i%5===0?1.4:0.65 }));
+---
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"/>
+<meta name="referrer" content="no-referrer"/>
+<title>{title}</title>
+<style is:inline>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 68% 48%,#132f42,transparent 56%),#070e19;color:#faf2df;font-family:Georgia,"Yu Mincho",serif}
+header,footer,main{width:min(86%,1160px);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:12px;color:#dac197;font-size:13px;letter-spacing:.08em}
+header{border-bottom:1px solid #cfb37745}footer{border-top:1px solid #cfb37745;color:#aac0cd;font:12px system-ui}
+header b{font-size:21px;font-weight:normal;letter-spacing:.04em}
+main{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:36px 0;flex:1}
+svg{width:100%;max-height:62vh;filter:drop-shadow(0 0 18px #59dfee37)}
+h1{font-size:clamp(42px,7.6vw,108px);letter-spacing:-.045em;font-weight:400;margin:18px 0;line-height:1.1}
+small{color:#d6ba88;letter-spacing:.19em;font:12px/2 system-ui;letter-spacing:.2em}
+h2{font:normal 19px/1.8 "Yu Mincho",serif;letter-spacing:.12em;color:#debf8b;margin:28px 0 14px}
+p{font:15px/2 system-ui;color:#c1d0dc;margin:0;max-width:30em}
+@media(max-width:760px){main{grid-template-columns:1fr;text-align:center;padding:22px 0 40px}svg{grid-row:1;height:min(36vh,72vw)}h1{font-size:12vw;margin:10px 0}p{margin:auto;font-size:14px}header b{font-size:17px}header,footer{font-size:11px;padding:18px 0}small{font-size:10px}h2{margin:18px 0 9px}}
+</style>
+</head>
+<body>
+<header><b>✧ SoulReizer</b><span>{wiki?'カードWiki':'公式サイト'}</span></header>
+<main>
+<section>
+<small>{wiki?'SOULREIZER  /  CARD WIKI':'TRADING CARD GAME'}</small>
+<h1>{wiki?'カードWiki':'SoulReizer'}</h1>
+<h2>公開準備中</h2>
+<p>{wiki?'カードごとの効果や使い方、ルールに関する裁定を掲載する予定です。':'オリジナルカードゲーム「SoulReizer」の公式サイトです。ゲームの遊び方やカード情報を順次公開します。'}</p>
+</section>
+<svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#966535"/><stop offset=".48" stop-color="#ffebba"/><stop offset="1" stop-color="#ae7b43"/></linearGradient>
+<linearGradient id="gem" x2=".2" y2="1"><stop stop-color="#edffff"/><stop offset=".38" stop-color="#66ede5"/><stop offset="1" stop-color="#164f92"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#3cb7cf" stop-opacity=".45"/><stop offset="1" stop-color="#0b1b2b" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+{sparks.map(s=><circle cx={s.x} cy={s.y} r={s.r} fill="#f5dfa8" opacity=".7"/>)}
+<g stroke="url(#gold)">
+<circle cx="200" cy="200" r="160" stroke-width=".7"/><circle cx="200" cy="200" r="150" stroke-dasharray="1 7"/>
+{[0,45,90,135,180,225,270,315].map(a=><path transform={'rotate('+a+' 200 200)'} d="M200 13L207 40 200 61 193 40Z" fill="#132032"/>)}
+{[-21,21].map(a=><rect x="123" y="78" width="154" height="244" rx="9" transform={'rotate('+a+' 200 260)'} fill="#0d2135"/>)}
+<rect x="117" y="70" width="166" height="260" rx="9" stroke-width="2" fill="#0a192b"/>
+<path d="M143 79H257Q257 96 274 96V304Q257 304 257 321H143Q143 304 126 304V96Q143 96 143 79Z"/>
+<circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="51" stroke-dasharray="2 5"/>
+<path d="M200 93L218 177 270 200 218 223 200 307 182 223 130 200 182 177Z" fill="#103349"/>
+</g>
+<path d="M200 119L227 200 200 281 173 200Z" fill="url(#gem)"/>
+<path d="M200 119V200L173 200Z" fill="#f2ffff" opacity=".6"/><path d="M200 200V281L227 200Z" fill="#15427e"/>
+<path d="M200 159L205 194 237 200 205 206 200 241 195 206 163 200 195 194Z" fill="white"/>
+</svg>
+</main>
+<footer><span>© SoulReizer</span><span>{wiki?'wiki.soulreizer.com':'soulreizer.com'}</span></footer>
+</body></html>
