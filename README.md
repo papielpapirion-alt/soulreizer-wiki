@@ -1,0 +1,2 @@
+# soulreizer-wiki
+SoulReizer カードWiki
